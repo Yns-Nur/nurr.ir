@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>دوئل پهپادها ۲.۰</title>
+<style>
+@font-face{font-family:Peyda;src:url(peyda.ttf) format("truetype");font-display:swap}
+:root{--bg:#14160f;--panel:#1f2216;--line:#3b3f28;--olive:#4a5230;--amber:#f2b33d;--amberD:#c98a17;--text:#f1ead6;--muted:#b3ab92}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg) radial-gradient(circle at 50% 0%,#2b2f1c 0,#14160f 70%);color:var(--text);font-family:Peyda,Tahoma,sans-serif;
+  display:flex;align-items:center;justify-content:center;padding:24px 16px;min-height:100vh}
+main{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px 22px 24px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+img{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 16px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+h1{margin:0 0 10px;font-size:28px;color:var(--amber);letter-spacing:0}
+p{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.9}
+a.btn{display:block;text-decoration:none;font-size:19px;font-weight:700;padding:17px 14px;border-radius:14px;margin-top:12px;
+  transition:transform .08s ease,filter .15s ease}
+a.btn:active{transform:scale(.98)}
+a.bz{background:linear-gradient(#f6c25a,var(--amberD));color:#231a05;box-shadow:0 4px 0 #7d5409}
+a.mk{background:linear-gradient(#5d6740,var(--olive));color:var(--text);border:1px solid #6d7650;box-shadow:0 4px 0 #2c311b}
+a.btn:focus-visible{outline:3px solid #fff3c7;outline-offset:3px}
+small{display:block;margin-top:20px;color:var(--muted);font-size:13px;line-height:1.8}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="دوئل پهپادها" width="112" height="112">
+  <h1>دوئل پهپادها ۲.۰</h1>
+  <p>نسخه‌ی جدید را از فروشگاهی که بازی را از آن نصب کرده‌ای بگیر:</p>
+  <a class="btn bz" href="https://cafebazaar.ir/app/com.yns.dronesduel" data-app="bazaar://details?id=com.yns.dronesduel">دانلود از کافه‌بازار</a>
+  <a class="btn mk" href="https://myket.ir/app/com.yns.dronesduel" data-app="myket://details?id=com.yns.dronesduel">دانلود از مایکت</a>
+  <small>اگر برنامه‌ی فروشگاه روی گوشی نصب نیست، صفحه‌ی بازی در مرورگر باز می‌شود.</small>
+</main>
+<script>
+// try the store app first; if the page is still visible after a moment, the app isn't there: open the web page
+document.querySelectorAll('a[data-app]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var web = a.href, left = false;
+    var gone = function () { left = true; };
+    document.addEventListener('visibilitychange', function v() { if (document.hidden) { gone(); document.removeEventListener('visibilitychange', v); } });
+    window.addEventListener('pagehide', gone, { once: true });
+    window.location.href = a.getAttribute('data-app');
+    setTimeout(function () { if (!left && !document.hidden) window.location.href = web; }, 1600);
+  });
+});
+</script>
+</body>
+</html>
